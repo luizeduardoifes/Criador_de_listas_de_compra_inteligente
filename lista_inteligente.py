@@ -22,12 +22,17 @@ def criar_lista(produto):
         print("Produto não encontrado em nenhuma categoria!")
         
 def salvar_lista():
-    with open("lista_compras.txt", "w", encoding="utf-8") as file:
-        file.write(f"{"-"*10}LISTA DE PRODUTOS{"-"*10}\n")
-        for categoria,itens in lista.items():
-            file.write(f"\n{categoria}:\n")
-            for item in itens:
-                file.write(f"   -{item}\n")
-        
-        print("lista salva com sucesso!!!")
+    if len(lista) == 0:
+        print("Não há nenhum produto para salvar na lista!")
+    
+    else:
+        with open("lista_compras.txt", "w", encoding="utf-8") as file:
+            file.write(f"{"-"*10}LISTA DE PRODUTOS{"-"*10}\n")
+            for categoria,itens in lista.items():
+                file.write(f"\n{categoria}:\n")
+                for item in itens:
+                    file.write(f"   -{item}\n")
+            
+            print("lista salva com sucesso!!!")
+   
     
